@@ -4,6 +4,28 @@ All notable changes to **Resto4Life** are documented in this file.
 
 ---
 
+## [v0.3.6-beta] - 2026-12-05
+
+### 🇩🇪 Deutsch
+
+#### 🎨 UI-Verbesserungen (Reiter „Tastenbelegung“)
+* **Überlappungsfreies Layout & vergrößertes Konfigurationsfenster:**
+  * Das Konfigurationsfenster wurde leicht vergrößert (`720 × 620`), damit alle Bereiche im Reiter **„Tastenbelegung“** sauber getrennt und gut lesbar sind.
+  * Gleichmäßige Abstände (`42 px` Zeilenabstand mit jeweils `4 px` Luft oberhalb und unterhalb der Feld-Beschriftungen) für alle Maus-, Mausrad- und Tastatur-Eingabefelder.
+  * Der Bereich **„Tipps & Hinweise“** (rechts unter Taste 6) sowie **„Smart Battle Rez & Wiederbelebung“** und **„ALT-Selbstzauber deaktivieren“** wurden neu positioniert und übersichtlich ausgerichtet, sodass sich keine Texte oder Eingabefelder mehr überlappen.
+
+---
+
+### 🇬🇧 English
+
+#### 🎨 UI Improvements (Key Bindings Tab)
+* **Clean, Overlap-Free Layout & Expanded Options Window:**
+  * Slightly increased the options window height (`720 × 620`) so all sections in the **"Key Bindings"** tab have ample breathing room.
+  * Applied uniform spacing (`42 px` row spacing with equal `4 px` padding above and below each field label) across all mouse, scroll wheel, and keybinding input boxes.
+  * Repositioned the **"Tips & Notes"** block below Key 6 alongside **"Smart Battle Rez & Resurrection"** and **"Disable ALT Self-Cast"** to completely eliminate overlapping text and fields.
+
+---
+
 ## [v0.3.5-beta] - 2026-11-11
 
 ### 🇩🇪 Deutsch

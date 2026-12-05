@@ -363,7 +363,7 @@ function OUI:Initialize()
 
     -- Hauptfenster (Standard Blizzard Dialog-Fenster)
     frame = CreateFrame("Frame", "Resto4LifeOptionsFrame", UIParent, "BackdropTemplate")
-    frame:SetSize(720, 580)
+    frame:SetSize(720, 620)
     frame:SetPoint("CENTER")
     frame:SetMovable(true)
     frame:EnableMouse(true)
@@ -807,31 +807,32 @@ function OUI:Initialize()
     end
 
     -- Linke Spalte (Mausaktionen): Linksklick, Rechtsklick, Mittlere Maustaste, Maus 4, Maus 5, Mausrad Hoch, Mausrad Runter
-    local ebLeft, titleLeft = CreateEditBox(p2, L["LEFT_CLICK"], 20, -58, 250, function(val)
+    -- Schritt 42px = 12px Titel + 4px unten + 22px EditBox + 4px oben (identischer Abstand oben/unten)
+    local ebLeft, titleLeft = CreateEditBox(p2, L["LEFT_CLICK"], 20, -56, 250, function(val)
         SaveSpell("1", val)
     end)
 
-    local ebRight, titleRight = CreateEditBox(p2, L["RIGHT_CLICK"], 20, -95, 250, function(val)
+    local ebRight, titleRight = CreateEditBox(p2, L["RIGHT_CLICK"], 20, -98, 250, function(val)
         SaveSpell("2", val)
     end)
 
-    local ebMid, titleMid = CreateEditBox(p2, L["MID_CLICK"], 20, -132, 250, function(val)
+    local ebMid, titleMid = CreateEditBox(p2, L["MID_CLICK"], 20, -140, 250, function(val)
         SaveSpell("3", val)
     end)
 
-    local ebMouse4, titleMouse4 = CreateEditBox(p2, L["MOUSE_BTN4"] or "Maustaste 4 (Daumen):", 20, -169, 250, function(val)
+    local ebMouse4, titleMouse4 = CreateEditBox(p2, L["MOUSE_BTN4"] or "Maustaste 4 (Daumen):", 20, -182, 250, function(val)
         SaveSpell("4", val)
     end)
 
-    local ebMouse5, titleMouse5 = CreateEditBox(p2, L["MOUSE_BTN5"] or "Maustaste 5 (Daumen):", 20, -206, 250, function(val)
+    local ebMouse5, titleMouse5 = CreateEditBox(p2, L["MOUSE_BTN5"] or "Maustaste 5 (Daumen):", 20, -224, 250, function(val)
         SaveSpell("5", val)
     end)
 
-    local ebWheelUp, titleWheelUp = CreateEditBox(p2, L["WHEEL_UP"], 20, -243, 250, function(val)
+    local ebWheelUp, titleWheelUp = CreateEditBox(p2, L["WHEEL_UP"], 20, -266, 250, function(val)
         SaveSpell("WheelUp", val)
     end)
 
-    local ebWheelDown, titleWheelDown = CreateEditBox(p2, L["WHEEL_DOWN"], 20, -280, 250, function(val)
+    local ebWheelDown, titleWheelDown = CreateEditBox(p2, L["WHEEL_DOWN"], 20, -308, 250, function(val)
         SaveSpell("WheelDown", val)
     end)
 
@@ -839,7 +840,7 @@ function OUI:Initialize()
     local ebKeys = {}
     local titleKeys = {}
     for i = 1, 6 do
-        local posY = -58 - (i - 1) * 37
+        local posY = -56 - (i - 1) * 42
         local eb, title = CreateEditBox(p2, string.format(L["KEY_N_FMT"], i), 350, posY, 250, function(val)
             SaveSpell("KEY_" .. i, val)
         end)
@@ -849,11 +850,11 @@ function OUI:Initialize()
 
     -- Hinweistext unten rechts (Downranking, Höchster Rang, Modifikatoren)
     local hintText = p2:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    hintText:SetPoint("TOPLEFT", p2, "TOPLEFT", 350, -280)
-    hintText:SetWidth(345)
+    hintText:SetPoint("TOPLEFT", p2, "TOPLEFT", 350, -316)
+    hintText:SetWidth(325)
     hintText:SetJustifyH("LEFT")
     hintText:SetSpacing(2)
-    hintText:SetText(L["BINDINGS_HINT_TEXT"] or "|cff00ccffTipps & Hinweise:|r\n• |cffffff00Höchster Rang:|r Ohne Rangangabe wird automatisch dein |cff00ff00höchster Rang|r gewirkt.\n• |cffffff00Downranking:|r Wähle im Dropdown |cffffd100[▼]|r einen kleineren Rang (z. B. Rang 3) oder tippe ihn per Hand ein, um gezielt Mana zu sparen.\n• |cffffff00Modifikatoren:|r Wähle oben |cff00ff00[Standard]|r, |cff00ff00[STRG +]|r, |cff00ff00[SHIFT +]|r oder |cff00ff00[ALT +]|r für Tastenkombinationen.")
+    hintText:SetText(L["BINDINGS_HINT_TEXT"] or "|cff00ccffTipps & Hinweise:|r\n• |cffffff00Höchster Rang:|r Ohne Angabe wird dein |cff00ff00höchster Rang|r gewirkt.\n• |cffffff00Downranking:|r Im Dropdown |cffffd100[▼]|r kleineren Rang wählen (z. B. Rang 3).\n• |cffffff00Modifikatoren:|r Oben |cff00ff00[Standard / STRG / SHIFT / ALT]|r umschalten.")
 
     local function UpdateBindingsTab()
         -- Button-Zustände optisch hervorheben
@@ -930,31 +931,31 @@ function OUI:Initialize()
         UpdateBindingsTab()
     end)
 
-    -- Smart Battle Rez Sektion (unten mit farbiger Überschrift)
+    -- Smart Battle Rez Sektion (unten mit sauberem Abstand und farbiger Überschrift)
     local rezHeader = p2:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-    rezHeader:SetPoint("TOPLEFT", p2, "TOPLEFT", 20, -322)
+    rezHeader:SetPoint("TOPLEFT", p2, "TOPLEFT", 20, -392)
     rezHeader:SetText(L["SMART_REZ_HEADER"])
 
-    local cbSmartRez = CreateCheckbox(p2, L["SMART_REZ_ENABLE"], 20, -342, function(val)
+    local cbSmartRez = CreateCheckbox(p2, L["SMART_REZ_ENABLE"], 20, -414, function(val)
         cfg.smartRez.enabled = val
         R4L.ClickCast:ApplyAllBindings()
     end)
 
-    local ebBattleRez = CreateEditBox(p2, L["COMBAT_REZ_SPELL"], 20, -384, 250, function(val)
-        cfg.smartRez.combatRezSpell = val
-        R4L.ClickCast:ApplyAllBindings()
-    end)
-
-    local ebNormalRez = CreateEditBox(p2, L["NORMAL_REZ_SPELL"], 350, -384, 250, function(val)
-        cfg.smartRez.normalRezSpell = val
-        R4L.ClickCast:ApplyAllBindings()
-    end)
-
-    local cbDisableSelfCast = CreateCheckbox(p2, L["DISABLE_SELF_CAST_KEY"], 20, -432, function(val)
+    local cbDisableSelfCast = CreateCheckbox(p2, L["DISABLE_SELF_CAST_KEY"], 350, -414, function(val)
         cfg.general.disableSelfCastKey = val
         R4L.ClickCast:ApplySelfCastPreference()
         R4L:Print(val and L["CHAT_SELF_CAST_KEY_DISABLED"] or L["CHAT_SELF_CAST_KEY_ENABLED"])
     end, L["DISABLE_SELF_CAST_KEY_DESC"])
+
+    local ebBattleRez = CreateEditBox(p2, L["COMBAT_REZ_SPELL"], 20, -450, 250, function(val)
+        cfg.smartRez.combatRezSpell = val
+        R4L.ClickCast:ApplyAllBindings()
+    end)
+
+    local ebNormalRez = CreateEditBox(p2, L["NORMAL_REZ_SPELL"], 350, -450, 250, function(val)
+        cfg.smartRez.normalRezSpell = val
+        R4L.ClickCast:ApplyAllBindings()
+    end)
 
     p2:SetScript("OnShow", function()
         UpdateBindingsTab()
